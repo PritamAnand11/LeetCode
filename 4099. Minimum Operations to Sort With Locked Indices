@@ -1,0 +1,23 @@
+class Solution {
+    public int minOperations(int[] nums, int[] locked, int k) {
+        int len = nums.length;
+        int unlocksNeeded = 0, prefixMax = 0, segmentStart = 0;
+        for (int idx = 0; idx < len; idx++) {
+            prefixMax = Math.max(prefixMax, nums[idx]);
+            if (prefixMax == idx + 1) {
+                if (idx > segmentStart) {
+                    for (int pos = segmentStart; pos <= idx; pos++) unlocksNeeded += locked[pos];
+                }
+                segmentStart = idx + 1;
+            }
+        }
+        if (unlocksNeeded > k) return -1;
+        int totalOps = unlocksNeeded;
+        for (int idx = 0; idx < len; idx++) {
+            for (int next = idx + 1; next < len; next++) {
+                if (nums[idx] > nums[next]) totalOps++;
+            }
+        }
+        return totalOps;
+    }
+}
