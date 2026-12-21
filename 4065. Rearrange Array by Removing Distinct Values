@@ -1,0 +1,25 @@
+class Solution {
+    public int[] rearrangeArray(int[] nums) {
+        int max = 0;
+        for (int num : nums) {
+            if (num > max) {
+                max = num;
+            }
+        }
+        int[] count = new int[max + 1];
+        for (int num : nums) {
+            count[num]++;
+        }
+        int[] ans = new int[nums.length];
+        int index = 0;
+        while (index < nums.length) {
+            for (int val = 1; val <= max; val++) {
+                if (count[val] > 0) {
+                    ans[index++] = val;
+                    count[val]--;
+                }
+            }
+        }
+        return ans;
+    }
+}
