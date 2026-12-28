@@ -66,8 +66,7 @@ For every problem, I focus on:
 
 ## 🔗 Coding Profile
 
-**LeetCode:** [Visit My LeetCode Profile](https://leetcode.com/)
-
+**LeetCode:** [Visit My LeetCode Profile](https://leetcode.com/u/PritamAnand01/)
 **GitHub:** [PritamAnand11](https://github.com/PritamAnand11)
 
 ---
